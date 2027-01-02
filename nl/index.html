@@ -68,6 +68,17 @@ h2{font-weight:800;font-size:clamp(30px,3.6vw,64px);line-height:1.04;text-transf
 .pics figure:first-child{grid-column:1/-1}
 .pics img{display:block;width:100%;height:auto;background:#1a141c}
 figcaption{font-size:clamp(17px,1.35vw,24px);line-height:1.35;color:var(--dim);margin-top:.6em}figcaption b{font-weight:800;color:#fff;margin-right:.45em}
+/* wreck or weapon: the same car twice, the visitor moves the line */
+#build{max-width:1760px;margin:0 auto;padding:0 clamp(20px,5vw,98px) clamp(48px,6.5vw,120px)}
+#build p{font-size:clamp(18px,1.6vw,29px);line-height:1.36;color:#efe6e4;margin-top:.5em;text-wrap:balance}
+#ba{--p:42%;position:relative;margin-top:clamp(24px,2.8vw,50px);overflow:hidden;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;background:#1a141c}
+#ba img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+#ba img+img{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--p))}
+#ba i{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 14px #000a;pointer-events:none}
+#ba i::before{content:"";position:absolute;left:50%;top:50%;--d:clamp(44px,4.4vw,60px);width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;background:#0b0910e6;box-shadow:0 0 0 3px #fff,0 2px 16px #000a}
+#ba i::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:16px;margin:-8px -16px;background:#fff;clip-path:polygon(0 50%,11px 0,11px 100%,0 50%,32px 50%,21px 0,21px 100%,32px 50%)}
+#ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+#ba:has(input:focus-visible){outline:3px solid var(--fire);outline-offset:4px}
 #haven{position:relative}
 #haven img{display:block;width:100%;height:min(56.2vw,100vh);object-fit:cover;object-position:50% 78%;--m:linear-gradient(180deg,#0000 0,#000 14%,#000 88%,#0000 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
 #haven::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 52% at 8% 100%,#0b0910f0 0,#0b0910a8 45%,#0b091000 100%)}
@@ -142,6 +153,11 @@ footer a{color:#f0e6e4;font-weight:600;font-size:17px;text-underline-offset:.2em
   <figure><img src="/assets/race-scrapyard-plane.webp" srcset="/assets/race-scrapyard-plane-s.webp 1280w, /assets/race-scrapyard-plane.webp 1920w" sizes="(max-aspect-ratio:1/1) 92vw, (min-width:1760px) 780px, 45vw" width="1920" height="1080" loading="lazy" decoding="async" data-alt="alt-plane" alt="De race van bovenaf bij nacht: vier auto&#x27;s rijden op een gesloopt vliegtuig af dat dwars over de baan ligt, met NITRO in graffiti op de romp"><figcaption><b>The Scrapyard</b><span data-t="plane">Vroeger vloog hij. Nu race je eronderdoor.</span></figcaption></figure>
   <figure><img src="/assets/race-scrapyard-dragon.webp" srcset="/assets/race-scrapyard-dragon-s.webp 1280w, /assets/race-scrapyard-dragon.webp 1920w" sizes="(max-aspect-ratio:1/1) 92vw, (min-width:1760px) 780px, 45vw" width="1920" height="1080" loading="lazy" decoding="async" data-alt="alt-dragon" alt="De race van bovenaf bij nacht: twee auto&#x27;s botsen voor een hal met een graffitidraak op de muur"><figcaption><b>The Scrapyard</b><span data-t="dragon">Hier spuwen zelfs de muren vuur.</span></figcaption></figure>
  </div>
+</section>
+<section id="build">
+ <h2 data-t="build">Van wrak<br>tot wapen.</h2>
+ <p data-t="built">Sleep de lijn opzij en zie wat een paar gewonnen races met een auto doen.</p>
+ <figure id="ba"><img src="/assets/garage-wreck.webp" srcset="/assets/garage-wreck-s.webp 1280w, /assets/garage-wreck-m.webp 1920w, /assets/garage-wreck.webp 3200w" sizes="(min-width:1760px) 1564px, 92vw" width="3200" height="1800" loading="lazy" decoding="async" data-alt="alt-wreck" alt="Een verroeste, gedeukte auto op de draaischijf van de garage"><img src="/assets/garage-weapon.webp" srcset="/assets/garage-weapon-s.webp 1280w, /assets/garage-weapon-m.webp 1920w, /assets/garage-weapon.webp 3200w" sizes="(min-width:1760px) 1564px, 92vw" width="3200" height="1800" loading="lazy" decoding="async" data-alt="alt-weapon" alt="Dezelfde auto omgebouwd: zwarte lak met oranje vlammen, gouden velgen, pantserplaten, een minigun en een raketwerper"><i></i><input type="range" min="0" max="100" step="1" value="42" aria-label="Schuif tussen het wrak en de omgebouwde auto"></figure>
 </section>
 <section id="haven"><img src="/assets/rust-haven.webp" srcset="/assets/rust-haven-s.webp 1280w, /assets/rust-haven-m.webp 1920w, /assets/rust-haven.webp 3552w" sizes="(max-aspect-ratio:1/1) 180vw, 100vw" width="3552" height="1997" loading="lazy" decoding="async" data-alt="alt-haven" alt="Het woestijnstadje Rust Haven in de schemering, met licht in de garage en een verlicht welkomstbord"><div><h2>Rust Haven</h2><p data-t="haven">Thuis tussen de races. Iedereen kent hier je naam, en sommigen ook je schuld.</p></div></section>
 <footer><span>© 2027 Rusty Fox Games. <span data-t="rights">Alle rechten voorbehouden.</span></span><span data-t="steam">Steam is een handelsmerk van Valve Corporation.</span><a id="mail">info [at] rustyfoxgames.com</a></footer>
@@ -235,6 +251,14 @@ let last=0,ask=0,seen=true;function frame(n){ask=0;const dt=Math.min(.05,(n-last
 function go(){if(run&&seen&&!ask){last=performance.now();ask=requestAnimationFrame(frame)}}
 const up=$("#up"),upOn=()=>up.classList.toggle("on",scrollY>innerHeight*.6);addEventListener("scroll",upOn,{passive:true});addEventListener("resize",upOn);upOn();
 up.onclick=e=>{e.preventDefault();scrollTo(0,0);up.blur()};
+// ---- wreck or weapon: the line follows the mouse while the button is down, a finger that moves sideways (up and down still scrolls the page) or the arrow keys
+{const ba=$("#ba"),inp=$("#ba input");let held=false,hint=0,x0=0,y0=0;
+ const put=v=>{v=Math.max(0,Math.min(100,v));ba.style.setProperty("--p",v+"%");inp.value=v},at=e=>{const r=ba.getBoundingClientRect();put((e.clientX-r.left)/r.width*100)},stop=()=>{cancelAnimationFrame(hint);hint=-1};
+ ba.addEventListener("pointerdown",e=>{if(e.button)return;stop();held=e.pointerType=="mouse";x0=e.clientX;y0=e.clientY;ba.setPointerCapture(e.pointerId);if(held){e.preventDefault();at(e)}});
+ ba.addEventListener("pointermove",e=>{if(!held&&e.buttons){const x=Math.abs(e.clientX-x0);held=x>6&&x>Math.abs(e.clientY-y0)}if(held)at(e)});for(const n of["pointerup","pointercancel"])ba.addEventListener(n,()=>held=false);
+ ba.addEventListener("click",at);ba.addEventListener("dragstart",e=>e.preventDefault());inp.addEventListener("input",()=>{stop();put(+inp.value)});
+ // once, when it comes into view: a small move to both sides shows that it can be dragged
+ if(!calm)new IntersectionObserver((l,o)=>{if(hint||!l[l.length-1].isIntersecting)return;o.disconnect();let s=0;hint=requestAnimationFrame(function f(n){s=s||n;const k=Math.min(1,(n-s)/2200);put(42+15*Math.sin(k*Math.PI*2)*(1-k*.3));hint=k<1?requestAnimationFrame(f):-1})},{threshold:.6}).observe(ba)}
 const pp=$("#pp");function label(){pp.textContent=run?T.pause:T.play}
 pp.onclick=()=>{run=!run;label();go()};document.addEventListener("visibilitychange",()=>{if(!document.hidden)go()});
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()}).observe(scene);   // scrolled past: the scene rests
