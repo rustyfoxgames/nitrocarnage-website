@@ -154,7 +154,7 @@ const G={"cam":{"pos":[20.2,-13.0,1.15],"right":[0.36687,0.93027,0.0],"up":[0.09
 // middle of the wide picture; world = Blender metres.
 const $=q=>document.querySelector(q),scene=$("#scene"),wb=$("#wb"),wc=$("#wc"),B=$("#back").getContext("2d"),L=$("#front").getContext("2d");
 const small=innerWidth<=820&&innerHeight>innerWidth||innerHeight<=520,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let sc=1,ox=0,oy=0,W=0,H=0,dpr=1,t=0,run=!calm,mx=0,my=0,sx=0,sy=0;
+let sc=1,ox=0,oy=0,W=0,H=0,dpr=1,t=0,run=!calm;
 const pic=n=>{const i=new Image;i.src=F[n];return i},bulbI=pic("bulb"),smokeI=pic("smoke"),frontI=pic("front");
 function put(el,n,r){el.src=F[n];Object.assign(el.style,{left:r[0]+960+"px",top:r[1]+"px",width:r[2]+"px",height:r[3]+"px"})}
 if(small)put($("#bg"),"bg-s",[500,0,1420,1080]);else put($("#bg"),"bg",[-960,0,3840,1080]);
@@ -201,16 +201,13 @@ function drawDog(c){if(dog.rest>0)return null;const i=Math.floor(dog.at*dog.fps)
 function step(dt){t+=dt;const q=mod(t,17);weld=q>9&&q<11.4||q>12.2&&q<13.6?.35+.65*hash(Math.floor(t*24)):0;
  stepSmoke(dt);stepDog(dt);
  if(weld>.6&&rnd()<dt*26)sparks.push({p:[8.45,rr(-1.9,.9),[1.55,2.55,3.35][Math.floor(rnd()*3)]],v:[rr(.6,2.2),rr(-1.2,1.2),rr(0,1.6)],l:0,n:rr(.5,1.1)});
- sparks=sparks.filter(s=>{s.l+=dt/s.n;s.v[2]-=6*dt;for(let i=0;i<3;i++)s.p[i]+=s.v[i]*dt;if(s.p[2]<.03){s.p[2]=.03;s.v[2]*=-.35}return s.l<1});
- const e=1-Math.exp(-dt*2.5);sx+=(mx-sx)*e;sy+=(my-sy)*e}
+ sparks=sparks.filter(s=>{s.l+=dt/s.n;s.v[2]-=6*dt;for(let i=0;i<3;i++)s.p[i]+=s.v[i]*dt;if(s.p[2]<.03){s.p[2]=.03;s.v[2]*=-.35}return s.l<1})}
 function draw(){
- const pxl=sx*7,pyl=sy*3;                                   // the pointer moves the scene a little; what is close moves more
- const far=[ox-pxl*sc,oy-pyl*sc],near=[ox-pxl*1.7*sc,oy-pyl*1.4*sc];
- wb.style.transform=`translate(${far[0]-960*sc}px,${far[1]}px) scale(${sc})`;wc.style.transform=`translate(${near[0]-960*sc}px,${near[1]}px) scale(${sc})`;
+ wb.style.transform=wc.style.transform=`translate(${ox-960*sc}px,${oy}px) scale(${sc})`;   // stands still: no moving along with the pointer (Willy, 2 January 2027)
  const c=mod(t,9.5),on=c>6.2&&c<7.5?(hash(Math.floor(t*17))>.45?1:.12):1;$("#sign").style.opacity=1-on;$("#weld").style.opacity=weld;
  for(const x of[B,L]){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,x.canvas.width,x.canvas.height)}
  // behind the car
- B.setTransform(sc*dpr,0,0,sc*dpr,far[0]*dpr,far[1]*dpr);
+ B.setTransform(sc*dpr,0,0,sc*dpr,ox*dpr,oy*dpr);
  for(const[x,y,m]of G.stars){B.fillStyle=`rgba(235,238,255,${m*(.65+.35*Math.sin(t*1.7+x))})`;const k=m>.4?2:1.4;B.fillRect(x,y,k,k)}
  const d=drawDog(B);
  if(frontI.complete&&frontI.naturalWidth&&(d||dog.at<12))B.drawImage(frontI,G.front[0],G.front[1],G.front[2],G.front[3]);
@@ -229,7 +226,7 @@ function draw(){
   else{const k=mod(p.a+t*(.018+.012*p.b),1),q=px([10+p.c*3.4,12-34*k,.15+.35*p.d]);glow(B,q[0],q[1],q[2]*(1.1+p.b),"230,150,110",.11*Math.sin(Math.PI*k),.26)}}
  B.globalCompositeOperation="source-over";
  // in front of the car: the lamps breathe with the engine, sand drifts past the camera
- L.setTransform(sc*dpr,0,0,sc*dpr,near[0]*dpr,near[1]*dpr);L.globalCompositeOperation="lighter";
+ L.setTransform(sc*dpr,0,0,sc*dpr,ox*dpr,oy*dpr);L.globalCompositeOperation="lighter";
  const f=.9+.1*Math.sin(t*9)*Math.sin(t*2.3);for(const[x,y,r]of[[891,868,46],[1094,899,56]]){glow(L,x,y,r,"204,224,255",.34*f);glow(L,x,y,r*3.4,"158,194,255",.2*f,.05)}
  glow(L,1668,797,44,"255,41,15",.5*f);
  for(const p of bits)if(p.k=="drift"){const k=mod(p.b+t*(.022+.012*p.a),1),q=px([16.4+p.c*1.6,2-22*k,.1+.2*p.d]);glow(L,q[0],q[1],q[2]*(.8+p.b),"230,150,110",.07*Math.sin(Math.PI*k),.22)}
@@ -240,7 +237,6 @@ const up=$("#up"),upOn=()=>up.classList.toggle("on",scrollY>innerHeight*.6);addE
 up.onclick=e=>{e.preventDefault();scrollTo(0,0);up.blur()};
 const pp=$("#pp");function label(){pp.textContent=run?T.pause:T.play}
 pp.onclick=()=>{run=!run;label();go()};document.addEventListener("visibilitychange",()=>{if(!document.hidden)go()});
-if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()}).observe(scene);   // scrolled past: the scene rests
 addEventListener("resize",size);for(let i=0;i<90;i++){t+=.05;stepSmoke(.05)}t=0;
 for(const i of[bulbI,smokeI,frontI])i.onload=()=>{if(!run)draw()};
