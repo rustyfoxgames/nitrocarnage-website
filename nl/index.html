@@ -68,6 +68,10 @@ h2{font-weight:800;font-size:clamp(30px,3.6vw,64px);line-height:1.04;text-transf
 .pics figure:first-child{grid-column:1/-1}
 .pics img{display:block;width:100%;height:auto;background:#1a141c}
 figcaption{font-size:clamp(17px,1.35vw,24px);line-height:1.35;color:var(--dim);margin-top:.6em}figcaption b{font-weight:800;color:#fff;margin-right:.45em}
+/* mood picture, not a race picture: from edge to edge, fading out, with its own words */
+#duel{position:relative;padding-bottom:clamp(48px,6.5vw,120px)}
+#duel img{display:block;width:100%;height:auto;--m:linear-gradient(180deg,#0000 0,#000 20%,#000 70%,#0000 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
+#duel h2{position:relative;text-align:center;padding:0 clamp(20px,5vw,98px);margin-top:-8.5vw;text-shadow:0 2px 16px #000c}
 /* wreck or weapon: the same car twice, the visitor moves the line */
 #build{max-width:1760px;margin:0 auto;padding:0 clamp(20px,5vw,98px) clamp(48px,6.5vw,120px)}
 #build p{font-size:clamp(18px,1.6vw,29px);line-height:1.36;color:#efe6e4;margin-top:.5em;text-wrap:balance}
@@ -109,6 +113,7 @@ footer a{color:#f0e6e4;font-weight:600;font-size:17px;text-underline-offset:.2em
  #pp{right:auto;bottom:auto;left:10px;top:max(10px,env(safe-area-inset-top));min-height:44px;font-size:14px}
  .next{position:static;padding:5vw 6vw 20px;font-size:17px}
  .pics{grid-template-columns:1fr}
+ #duel img{aspect-ratio:3/2;object-fit:cover;object-position:28% 50%}#duel h2{margin-top:-7vw}
  #haven img{height:auto;aspect-ratio:1/1;object-position:73% 50%}#haven::after{content:none}
  #haven div{position:relative;max-width:none;left:auto;bottom:auto;padding:0 20px 30px;margin-top:-3vw}
  footer a{margin:0;order:-1;flex:1 1 100%}
@@ -154,6 +159,7 @@ footer a{color:#f0e6e4;font-weight:600;font-size:17px;text-underline-offset:.2em
   <figure><img src="/assets/race-scrapyard-dragon.webp" srcset="/assets/race-scrapyard-dragon-s.webp 1280w, /assets/race-scrapyard-dragon.webp 1920w" sizes="(max-aspect-ratio:1/1) 92vw, (min-width:1760px) 780px, 45vw" width="1920" height="1080" loading="lazy" decoding="async" data-alt="alt-dragon" alt="De race van bovenaf bij nacht: twee auto&#x27;s botsen voor een hal met een graffitidraak op de muur"><figcaption><b>The Scrapyard</b><span data-t="dragon">Hier spuwen zelfs de muren vuur.</span></figcaption></figure>
  </div>
 </section>
+<section id="duel"><img src="/assets/duel.webp" srcset="/assets/duel-s.webp 1280w, /assets/duel-m.webp 1920w, /assets/duel.webp 3840w" sizes="(max-aspect-ratio:1/1) 156vw, 100vw" width="3840" height="1646" loading="lazy" decoding="async" data-alt="alt-duel" alt="Sfeerbeeld: een oranje met zwarte pick-up en een turquoise muscle car staan in de woestijn neus aan neus en schieten op elkaar, de vonken vliegen eraf"><h2 data-t="duel">Jij ziet het van bovenaf.<br>Zij voelen het van dichtbij.</h2></section>
 <section id="build">
  <h2 data-t="build">Van wrak<br>tot wapen.</h2>
  <p data-t="built">Sleep de lijn opzij en zie wat een paar gewonnen races met een auto doen.</p>
